@@ -114,3 +114,51 @@ python app.py
 Open the local Gradio URL displayed in your terminal.
 
 **Note:** The application downloads the required Qwen model and embedding model when first run. Internet access is required for the initial model download.
+
+## System Architecture
+
+The StudyMate application follows a Retrieval-Augmented Generation (RAG) architecture.
+
+```mermaid
+flowchart TD
+    A[User uploads PDF] --> B[PDF Text Extraction]
+    B --> C[Text Chunking]
+    C --> D[Embedding Generation]
+    D --> E[Vector Embeddings]
+
+    F[User Question] --> G[Question Embedding]
+    G --> H[Similarity Search]
+    E --> H
+
+    H --> I[Retrieve Relevant Chunks]
+    I --> J[Qwen 2.5 Instruct Model]
+    F --> J
+    J --> K[Generated Answer]
+    K --> L[Display Answer with Source Pages]
+
+    subgraph Interface
+        A
+        F
+        L
+    end
+```
+
+### Technology Stack
+
+- **Programming Language:** Python
+- **Language Model:** Qwen2.5-0.5B-Instruct
+- **Embeddings:** Sentence Transformers (all-MiniLM-L6-v2)
+- **PDF Processing:** PyPDF
+- **Interface:** Gradio
+- **Deep Learning:** PyTorch and Hugging Face Transformers
+
+### How StudyMate Works
+
+1. The user uploads a PDF document.
+2. PyPDF extracts text from the document.
+3. The extracted text is divided into smaller chunks.
+4. Sentence Transformers converts chunks into embeddings.
+5. When a user asks a question, the system converts it into an embedding.
+6. Similarity search retrieves relevant document chunks.
+7. The Qwen model generates an answer using the retrieved context.
+8. StudyMate displays the answer along with its source page numbers.
