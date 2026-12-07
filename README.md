@@ -90,3 +90,27 @@ python app.py
 Artificial Intelligence and Data Science Student
 
 GitHub: [varshaa1625](https://github.com/varshaa1625)
+## Installation and Setup
+
+### 1. Download the source code
+Download `StudyMate_source.zip` from this repository and extract it.
+
+### 2. Open the project folder
+Navigate into the extracted `StudyMate` folder.
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+python app.py
+```
+
+### 5. Open StudyMate
+Open the local Gradio URL displayed in your terminal.
+
+**Note:** The application downloads the required Qwen model and embedding model when first run. Internet access is required for the initial model download.
